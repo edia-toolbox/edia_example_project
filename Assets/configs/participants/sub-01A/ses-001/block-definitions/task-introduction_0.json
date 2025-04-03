@@ -1,14 +1,14 @@
 {
   "type": "task",
-  "subType": "waldo",
-  "blockId": "task-waldo_0",
+  "subType": "introduction",
+  "blockId": "task-introduction_0",
   "settings": [],
   "instructions": [
   ],
   "trialSettings": {
     "keys": ["_NA"],
     "valueList": [
-      { "values": ["NA"] }
+      { "values": ["_NA"] }
     ]
   }
 }

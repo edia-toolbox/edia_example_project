@@ -1,0 +1,15 @@
+{
+  "type": "task",
+  "subType": "waldo",
+  "blockId": "task-waldo_practice",
+  "settings": [],
+  "instructions": [
+    { "key": "_start", "value": "This is the practice block" }
+  ],
+  "trialSettings": {
+    "keys": ["amount_of_distractors"],
+    "valueList": [
+      { "values": ["3"] }
+    ]
+  }
+}

@@ -1,19 +1,25 @@
-using System;
 using Edia;
 using UnityEngine;
+using UnityEngine.Events;
 
+/// <summary>
+/// This shoots a ray from this gameobject, validates tag, checks if it's waldo
+/// </summary>
 public class WaldoChecker : MonoBehaviour {
-    
-    // This shoots a ray from this gameobject, validates tag, checks if it's waldo
-
     public enum AttachToHands {
         LEFTHAND,
         RIGHTHAND
     }
-    
+
     public AttachToHands attachToHand = AttachToHands.RIGHTHAND;
     
-    private bool isActive = false;
+    [Space(20)]
+    public UnityEvent<GameObject> OnWaldoFound;
+
+    // Privates
+    private bool _isActive = false;
+
+#region ----------------------------------------- Set up
 
     private void Awake() {
         switch (attachToHand) {
@@ -27,27 +33,37 @@ public class WaldoChecker : MonoBehaviour {
                 this.transform.SetParent(XRManager.Instance.XRRight.transform);
                 break;
         }
+
+        this.transform.localPosition = Vector3.zero;
+        this.transform.localRotation = Quaternion.identity;
     }
 
-    [ContextMenu("Check for Waldo")]
+#endregion
+
+#region ----------------------------------------- Checking for Waldo
+
+    [ContextMenu("Check for Waldo")] // This is a debug helper method to call from inspector
     public void StartChecking() {
         CheckForWaldo(true);
     }
-    
+
     public void CheckForWaldo(bool activate = true) {
-        isActive = activate;
+        _isActive = activate;
     }
-    
+
     private void Update() {
-        if (!isActive)
+        if (!_isActive)
             return;
-        
+
         Debug.DrawRay(transform.position, transform.forward * 100, Color.red);
         if (Physics.Raycast(transform.position, transform.forward, out RaycastHit hit)) {
-            Debug.Log($"Hitting {hit.collider.name}");
             if (hit.collider.CompareTag("Waldo")) {
                 Debug.Log("Found Waldo");
-            } 
+                CheckForWaldo(false);
+                OnWaldoFound?.Invoke(hit.collider.gameObject);
+            }
         }
     }
+
+#endregion
 }

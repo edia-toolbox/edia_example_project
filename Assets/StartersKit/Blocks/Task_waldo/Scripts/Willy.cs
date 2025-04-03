@@ -70,6 +70,10 @@ public class Willy : MonoBehaviour {
         ApplyRandomVariant(Hats);
         ApplyRandomVariant(Hairstyles);
         ApplyRandomVariant(GlassVariants);
+        
+        if (isWaldo) {
+            SetupWaldo();
+        }
     }
 
     private void ApplyRandomVariant(List<Transform> options) {
@@ -138,8 +142,8 @@ public class Willy : MonoBehaviour {
     
 #region ----------------------------------------- Found Waldo
 
-    private void FoundWaldo() {
-        Debug.Log("Found Waldo");
+    public void Found() {
+        Debug.Log("Waldo is found");
         Indicator.SetActive(true);
     }
     
