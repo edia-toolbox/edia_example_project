@@ -997,7 +997,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 234b1d91eeff84a489a583eba272128c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ShowLog: 0
+  ShowLog: 1
   StimuliPrefab: {fileID: 5594389696319285033, guid: f1a4b9f791b33e54b881e0b8cbf95c91, type: 3}
   ContentHolder: {fileID: 2089331955}
   WaldoChecker: {fileID: 1915685041}

@@ -1,0 +1,16 @@
+{
+  "type": "task",
+  "subType": "waldo",
+  "blockId": "task-waldo_experiment",
+  "settings": [],
+  "instructions": [
+    { "key": "_start", "value": "This is the experiment block" }
+  ],
+  "trialSettings": {
+    "keys": ["amount_of_distractors"],
+    "valueList": [
+      { "values": ["16"] },
+      { "values": ["50"] }
+    ]
+  }
+}
