@@ -1,0 +1,11 @@
+{
+  "type": "task",
+  "subType": "waldo",
+  "settings": [
+    { "key": "validStimuliAmount", "value": "8" }
+  ],
+  "instructions": [
+    { "key": "_start", "value": "Now we are doing the waldo task." },
+    { "key": "_end", "value": "Done" }
+  ]
+}
