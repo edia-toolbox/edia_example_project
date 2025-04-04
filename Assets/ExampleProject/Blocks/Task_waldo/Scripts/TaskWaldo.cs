@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using Edia;
 using UXF;
@@ -14,8 +15,11 @@ public class TaskWaldo : XBlock {
 
     // Privates
     private List<GameObject> Stimuli = new();
-    private Willy _waldo;
+    private Willy _waldoObject;
     private double _timeStarted;
+    private Coroutine _timerCoroutine;
+    private bool _foundWaldo = false;
+    private double elapsedTime;
 
     void Awake() {
         trialSteps.Add(SetUpScene); // STEP 1
@@ -30,7 +34,10 @@ public class TaskWaldo : XBlock {
         ContentHolder.SetActive(true);
         GenerateStimuli();
         SetRandomWaldo();
-
+        
+        _foundWaldo = false;
+        
+    
         Experiment.Instance.WaitOnProceed();
         Experiment.Instance.Proceed();
     }
@@ -65,9 +72,9 @@ public class TaskWaldo : XBlock {
 
     private void SetRandomWaldo() {
         var randomIdx = Random.Range(0, Stimuli.Count);
-        _waldo = Stimuli[randomIdx].GetComponent<Willy>();
-        _waldo.gameObject.name = "Waldo";
-        _waldo.SetupWaldo();
+        _waldoObject = Stimuli[randomIdx].GetComponent<Willy>();
+        _waldoObject.gameObject.name = "Waldo";
+        _waldoObject.SetupWaldo();
     }
 
 #endregion
@@ -76,16 +83,50 @@ public class TaskWaldo : XBlock {
 
     private void RunTask() {
         XRManager.Instance.EnableXRRayInteraction(true);
-
+    
+        _timerCoroutine = StartCoroutine(TimerCoroutine()); // Start the timer Coroutine
+    
         WaldoChecker.CheckForWaldo(true);
         Experiment.Instance.WaitOnProceed();
     }
 
-    public void WaldoFound(GameObject waldo) {
-        waldo.GetComponent<Willy>().Found();
+    private IEnumerator TimerCoroutine() {
+        
+        int maxTime = Session.instance.CurrentBlock.settings.GetInt("time_limit");
+        _timeStarted = Time.time; // Initialize the timer start time
+        
+        while ((Time.time - _timeStarted) < maxTime) {
+            yield return new WaitForSeconds(1); 
+        }
 
-        AddToLog("Found Waldo");
+        StopChecking();
+        WaldoNotFound();
+    }
+
+    private void StopChecking() {
+        elapsedTime = (Time.time - _timeStarted);
+        
+        WaldoChecker.CheckForWaldo(false);
         XRManager.Instance.EnableXRRayInteraction(false);
+    }
+
+    private void WaldoNotFound() {
+        _foundWaldo = false;
+
+        Experiment.Instance.ProceedWithDelay(2);
+    }
+    
+    public void WaldoFound(GameObject waldo) {
+        StopChecking();
+        
+    
+        if (_timerCoroutine != null) StopCoroutine(_timerCoroutine); // Stop the timer Coroutine
+        _timerCoroutine = null;
+
+        waldo.GetComponent<Willy>().Found();
+        _foundWaldo = true;
+        AddToLog("Found Waldo");
+
         Experiment.Instance.ProceedWithDelay(2);
     }
 
@@ -94,11 +135,11 @@ public class TaskWaldo : XBlock {
 #region ----------------------- STEP 3
 
     private void CheckAndLogResults() {
-        var duration = $"{Mathf.FloorToInt((float)((Time.time - _timeStarted) / 60))}:{Mathf.FloorToInt((float)((Time.time - _timeStarted) % 60)):00}";
-
-        Experiment.Instance.AddToTrialResults("duration", duration);
-
-        Experiment.Instance.ShowMessageToUser($"Task completed in {duration}");
+        var elapsedTime = (Time.time - _timeStarted);
+        Experiment.Instance.AddToTrialResults("duration", $"{elapsedTime:0.00}");
+        Experiment.Instance.AddToTrialResults("found_waldo", _foundWaldo.ToString());
+        
+        Experiment.Instance.ShowMessageToUser($"Task completed in {elapsedTime:0.00}");
         Experiment.Instance.WaitOnProceed();
     }
 
@@ -125,6 +166,7 @@ public class TaskWaldo : XBlock {
     }
 
     public override void OnStartTrial() {
+        _timerCoroutine = null;
     }
 
     public override void OnEndTrial() {

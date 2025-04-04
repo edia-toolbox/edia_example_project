@@ -2,10 +2,9 @@
   "type": "task",
   "subType": "waldo",
   "settings": [
-    { "key": "dummy", "value": "8" }
   ],
   "instructions": [
-    { "key": "_start", "value": "Now we are doing the waldo task." },
-    { "key": "_end", "value": "Task block Done" }
+    { "key": "_start", "value": "" },
+    { "key": "_end", "value": "" }
   ]
 }

@@ -3,7 +3,6 @@
 	"subType": "default",
   	"blockId": "break-default_0",
   	"settings": [
-		{ "key": "fadetoblack", "value": "true" }
 	],
 	"instructions": [
 		{ "key": "_info", "value": "Example of a <b>break block</b>." },
