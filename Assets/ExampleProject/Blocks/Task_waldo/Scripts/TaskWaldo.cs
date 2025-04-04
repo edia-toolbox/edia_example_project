@@ -39,7 +39,8 @@ public class TaskWaldo : XBlock {
     private void GenerateStimuli() {
         int platformCounter       = 0;
         int amount_of_distractors = Session.instance.CurrentTrial.settings.GetInt("amount_of_distractors");
-
+        LevelPlatforms.Shuffle(); // Randomize placing order
+        
         for (var i = 0; i < amount_of_distractors + 1; i++) {
             var randomPosition = GetRandomPosition(LevelPlatforms[platformCounter]);
             var newStimuli     = Instantiate(StimuliPrefab, LevelPlatforms[platformCounter].transform);
@@ -57,7 +58,7 @@ public class TaskWaldo : XBlock {
     }
 
     private Vector2 GetRandomPosition(GameObject platform) {
-        var randomX = Random.Range(-4.5f, 4.5f);
+        var randomX = Random.Range(-2f, 2f);
         var randomZ = Random.Range(-4.5f, 4.5f);
         return new Vector2(randomX, randomZ);
     }
