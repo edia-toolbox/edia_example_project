@@ -1,8 +1,10 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Edia;
 using UXF;
+using Random = UnityEngine.Random;
 
 public class TaskWaldo : XBlock {
     [Header("References")]
@@ -19,7 +21,7 @@ public class TaskWaldo : XBlock {
     private double _timeStarted;
     private Coroutine _timerCoroutine;
     private bool _foundWaldo = false;
-    private double elapsedTime;
+    private TimeSpan elapsedTime;
 
     void Awake() {
         trialSteps.Add(SetUpScene); // STEP 1
@@ -96,6 +98,7 @@ public class TaskWaldo : XBlock {
         _timeStarted = Time.time; // Initialize the timer start time
         
         while ((Time.time - _timeStarted) < maxTime) {
+            Debug.Log((Time.time - _timeStarted));
             yield return new WaitForSeconds(1); 
         }
 
@@ -103,27 +106,26 @@ public class TaskWaldo : XBlock {
         WaldoNotFound();
     }
 
+    private void WaldoNotFound() {
+        _foundWaldo = false;
+        Experiment.Instance.ShowMessageToUser("Time is up!");
+        Experiment.Instance.WaitOnProceed();
+    }
+
     private void StopChecking() {
-        elapsedTime = (Time.time - _timeStarted);
+        elapsedTime = TimeSpan.FromSeconds(Time.time - _timeStarted);
         
         WaldoChecker.CheckForWaldo(false);
         XRManager.Instance.EnableXRRayInteraction(false);
     }
 
-    private void WaldoNotFound() {
-        _foundWaldo = false;
-
-        Experiment.Instance.ProceedWithDelay(2);
-    }
-    
     public void WaldoFound(GameObject waldo) {
         StopChecking();
-        
     
         if (_timerCoroutine != null) StopCoroutine(_timerCoroutine); // Stop the timer Coroutine
         _timerCoroutine = null;
 
-        waldo.GetComponent<Willy>().Found();
+        waldo.GetComponent<Willy>().ShowYourself();
         _foundWaldo = true;
         AddToLog("Found Waldo");
 
@@ -135,11 +137,13 @@ public class TaskWaldo : XBlock {
 #region ----------------------- STEP 3
 
     private void CheckAndLogResults() {
-        var elapsedTime = (Time.time - _timeStarted);
-        Experiment.Instance.AddToTrialResults("duration", $"{elapsedTime:0.00}");
+        var elapsedTimeString = elapsedTime.ToString(@"mm\:ss");
+        Debug.Log($"Time:  {elapsedTimeString}");
+        
+        Experiment.Instance.AddToTrialResults("duration", elapsedTime.ToString(@"mm\:ss"));
         Experiment.Instance.AddToTrialResults("found_waldo", _foundWaldo.ToString());
         
-        Experiment.Instance.ShowMessageToUser($"Task completed in {elapsedTime:0.00}");
+        Experiment.Instance.ShowMessageToUser($"Task completed in {elapsedTimeString}");
         Experiment.Instance.WaitOnProceed();
     }
 

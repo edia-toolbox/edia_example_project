@@ -4,7 +4,5 @@
   "settings": [
   ],
   "instructions": [
-    { "key": "_start", "value": "" },
-    { "key": "_end", "value": "" }
   ]
 }

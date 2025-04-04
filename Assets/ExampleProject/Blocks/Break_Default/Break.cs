@@ -1,7 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using Edia;
 using UXF;
 
 namespace Edia {
@@ -14,7 +10,7 @@ namespace Edia {
 		void BreakStep1() {
 			Experiment.Instance.ShowMessageToUser (Session.instance.CurrentBlock.settings.GetStringList("_info"));
 
-			if (Session.instance.CurrentBlock.settings.GetBool("fadetoblack")) {
+			if (Session.instance.CurrentBlock.settings.GetBool("_fadetoblack")) {
 				this.Add2Console("fade to black");
 				XRManager.Instance.HideVR();
 			}

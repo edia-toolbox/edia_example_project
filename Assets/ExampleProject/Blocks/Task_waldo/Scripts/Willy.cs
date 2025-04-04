@@ -142,7 +142,7 @@ public class Willy : MonoBehaviour {
     
 #region ----------------------------------------- Found Waldo
 
-    public void Found() {
+    public void ShowYourself() {
         Debug.Log("Waldo is found");
         Indicator.SetActive(true);
     }
