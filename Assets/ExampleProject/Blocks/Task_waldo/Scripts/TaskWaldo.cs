@@ -68,7 +68,7 @@ public class TaskWaldo : XBlock {
 
     private Vector2 GetRandomPosition(GameObject platform) {
         var randomX = Random.Range(-2f, 2f);
-        var randomZ = Random.Range(-4.5f, 4.5f);
+        var randomZ = Random.Range(-2f, 2f);
         return new Vector2(randomX, randomZ);
     }
 
