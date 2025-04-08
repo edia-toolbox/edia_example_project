@@ -53,8 +53,8 @@ public class WaldoManager : MonoBehaviour {
     }
 
     private Vector2 GetRandomPosition(GameObject platform) {
-        float randomX = Random.Range(-4.5f, 4.5f);
-        float randomZ = Random.Range(-4.5f, 4.5f);
+        float randomX = Random.Range(-2f, 2f);
+        float randomZ = Random.Range(-2f, 2f);
         return new Vector2(randomX, randomZ);
     }
 
