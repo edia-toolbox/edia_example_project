@@ -41,8 +41,6 @@ namespace Edia {
             StroopTextField.text = Session.instance.CurrentTrial.settings.GetString("word");
             StroopTextField.color = col;
 
-            StroopTextField.fontSize = Session.instance.CurrentBlock.settings.GetInt("font_size");
-
             StroopCanvas.Show(true);
 
             Experiment.Instance.WaitOnProceed();
@@ -81,6 +79,12 @@ namespace Edia {
             // Log results
             Experiment.Instance.AddToTrialResults("response", StroopResponseFields[stimuliIndex].GetValue());
             Experiment.Instance.AddToTrialResults("response_correct", StroopResponseFields[stimuliIndex].IsValid.ToString());
+        }
+
+        public override void OnBlockStart() {
+            if (!StroopCanvas.gameObject.activeSelf) {
+                StroopCanvas.gameObject.SetActive(true);
+            }
         }
 
         public override void OnBlockEnd() {

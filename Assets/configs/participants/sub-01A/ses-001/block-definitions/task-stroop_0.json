@@ -10,7 +10,8 @@
   "instructions": [
     { "key": "_start", "value": "Click the color the word describes." },
     { "key": "_start", "value": "Another message to test multimessages" },
-    { "key": "_start", "value": "Random jibberish in your jellyfish" }
+    { "key": "_start", "value": "Random jibberish in your jellyfish" },
+    { "key": "_end", "value": "It's all over, baby blue." }
   ],
   "trialSettings": {
     "keys": ["word", "color"],
