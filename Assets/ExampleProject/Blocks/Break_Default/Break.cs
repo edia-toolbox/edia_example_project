@@ -11,7 +11,7 @@ namespace Edia {
 			Experiment.Instance.ShowMessageToUser (Session.instance.CurrentBlock.settings.GetStringList("_info"));
 
 			if (Session.instance.CurrentBlock.settings.GetBool("_fadetoblack")) {
-				this.Add2Console("fade to black");
+				this.AddToConsoleLog("fade to black");
 				XRManager.Instance.HideVR();
 			}
 

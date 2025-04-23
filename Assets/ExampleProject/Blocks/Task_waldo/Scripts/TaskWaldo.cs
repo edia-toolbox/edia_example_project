@@ -84,7 +84,7 @@ public class TaskWaldo : XBlock {
 #region ----------------------- STEP 2
 
     private void RunTask() {
-        XRManager.Instance.EnableXRRayInteraction(true);
+        XRManager.Instance.EnableRayInteraction(true);
     
         _timerCoroutine = StartCoroutine(TimerCoroutine()); // Start the timer Coroutine
     
@@ -116,7 +116,7 @@ public class TaskWaldo : XBlock {
         elapsedTime = TimeSpan.FromSeconds(Time.time - _timeStarted);
         
         WaldoChecker.CheckForWaldo(false);
-        XRManager.Instance.EnableXRRayInteraction(false);
+        XRManager.Instance.EnableRayInteraction(false);
     }
 
     public void WaldoFound(GameObject waldo) {
@@ -127,7 +127,7 @@ public class TaskWaldo : XBlock {
 
         waldo.GetComponent<Willy>().ShowYourself();
         _foundWaldo = true;
-        AddToLog("Found Waldo");
+        AddToConsoleLog("Found Waldo");
 
         Experiment.Instance.ProceedWithDelay(2);
     }

@@ -24,13 +24,13 @@ public class WaldoChecker : MonoBehaviour {
     private void Awake() {
         switch (attachToHand) {
             case AttachToHands.LEFTHAND:
-                this.transform.SetParent(XRManager.Instance.XRLeft.transform);
+                this.transform.SetParent(XRManager.Instance.XRLeft.Controller);
                 break;
             case AttachToHands.RIGHTHAND:
-                this.transform.SetParent(XRManager.Instance.XRRight.transform);
+                this.transform.SetParent(XRManager.Instance.XRRight.Controller);
                 break;
             default:
-                this.transform.SetParent(XRManager.Instance.XRRight.transform);
+                this.transform.SetParent(XRManager.Instance.XRRight.Controller);
                 break;
         }
 
