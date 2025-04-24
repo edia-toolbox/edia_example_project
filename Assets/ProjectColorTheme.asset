@@ -42,9 +42,9 @@ MonoBehaviour:
   progressBarBGColor: {r: 0.313, g: 0.3104132, b: 0.29747933, a: 0.5411765}
   progressBarFillColor: {r: 0.85098046, g: 0.454902, b: 0.050980397, a: 1}
   progressBarTextColor: {r: 0.9490196, g: 0.9490196, b: 0.9490196, a: 1}
-  MainBGColor: {r: 0, g: 0, b: 0, a: 1}
+  MainBGColor: {r: 0.3132075, g: 0.3132075, b: 0.3132075, a: 0.95686275}
   MainPanelTextColor: {r: 0.7433963, g: 0.7433963, b: 0.7433963, a: 0.7882353}
-  PanelBGColor: {r: 0.11698109, g: 0.11698109, b: 0.11698109, a: 0.70980394}
+  PanelBGColor: {r: 0.20754719, g: 0.20754719, b: 0.20754719, a: 0.70980394}
   PanelTextColor: {r: 0.75, g: 0.75, b: 0.75, a: 1}
   SubPanelBGColor: {r: 0.472269, g: 0.50524414, b: 0.523, a: 1}
   SubPanelTextColor: {r: 0.9490196, g: 0.9490196, b: 0.9490196, a: 1}

@@ -8,7 +8,8 @@ public class WaldoManager : MonoBehaviour {
     [Header("References")]
     public GameObject StimuliPrefab;
     public List<GameObject> LevelPlatforms = new();
-    public WaldoChecker WaldoChecker;
+
+    [Space(20)]
     [Header("Settings")]
     public int amount_of_distractors = 9;
     
@@ -41,8 +42,6 @@ public class WaldoManager : MonoBehaviour {
         }
 
         SetRandomWaldo();
-
-        WaldoChecker.CheckForWaldo(true);
     }
 
     private void SetRandomWaldo() {

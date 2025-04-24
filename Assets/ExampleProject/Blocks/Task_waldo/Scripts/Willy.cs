@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -7,31 +8,38 @@ public class Willy : MonoBehaviour {
 
     [Header("Game")]
     public bool isWaldo = false;
+
     public GameObject Indicator;
-    
+    public GameObject Good;
+    public GameObject Falsch;
+
     [Header("Materials")]
     public Material[] hatMaterials;
+
     public Material[] shirtMaterials;
     public Material[] pantsMaterials;
     public Material[] shoesMaterials;
     public Material[] hairMaterials;
     public Material[] glassesMaterials;
-    
+
     [Header("Meshrenderers")]
     public List<MeshRenderer> hat = new();
-    public List<MeshRenderer> shirt = new();
-    public List<MeshRenderer> pants = new();
-    public List<MeshRenderer> shoes = new();
-    public List<MeshRenderer> hair = new();
+
+    public List<MeshRenderer> shirt   = new();
+    public List<MeshRenderer> pants   = new();
+    public List<MeshRenderer> shoes   = new();
+    public List<MeshRenderer> hair    = new();
     public List<MeshRenderer> glasses = new();
-    
+
     [Header("Part variants")]
     public List<Transform> Hats;
+
     public List<Transform> Hairstyles;
     public List<Transform> GlassVariants;
-    
-    [Header("Pivots")] 
+
+    [Header("Pivots")]
     public Transform TorsoPivot;
+
     public Transform HeadPivot;
     public Transform LeftArmPivot;
     public Transform RightArmPivot;
@@ -40,27 +48,28 @@ public class Willy : MonoBehaviour {
 
     [Header("Waldo")]
     public GameObject WaldoHair;
-    public Material WaldoHairMaterial;
-    public GameObject WaldoHat;
-    public Material WaldoHatMaterial;
-    public Material WaldoShirtMaterial;
-    public Material WaldoPantsMaterial;
-    public Material WaldoShoesMaterial;
-    public GameObject WaldoGlasses;
-    public Material WaldoGlassesMaterial;
 
+    public Material   WaldoHairMaterial;
+    public GameObject WaldoHat;
+    public Material   WaldoHatMaterial;
+    public Material   WaldoShirtMaterial;
+    public Material   WaldoPantsMaterial;
+    public Material   WaldoShoesMaterial;
+    public GameObject WaldoGlasses;
+    public Material   WaldoGlassesMaterial;
+
+    public Action OnWaldoFound = delegate { };
 
 #region ----------------------------------------- Set up Willy
 
     public void Awake() {
-        
         ApplyRandomRotation(HeadPivot, Vector3.up, -15f, 15f);
         ApplyRandomRotation(TorsoPivot, Vector3.up, -15f, 15f);
         ApplyRandomRotation(LeftArmPivot, Vector3.right, -15f, 15f);
         ApplyRandomRotation(RightArmPivot, Vector3.left, -15f, 15f);
         ApplyRandomRotation(LeftLegPivot, Vector3.right, -15f, 15f);
         ApplyRandomRotation(RightLegPivot, Vector3.left, -15f, 15f);
-        
+
         ApplyRandomMaterial(hat, hatMaterials);
         ApplyRandomMaterial(shirt, shirtMaterials);
         ApplyRandomMaterial(pants, pantsMaterials);
@@ -70,7 +79,7 @@ public class Willy : MonoBehaviour {
         ApplyRandomVariant(Hats);
         ApplyRandomVariant(Hairstyles);
         ApplyRandomVariant(GlassVariants);
-        
+
         if (isWaldo) {
             SetupWaldo();
         }
@@ -80,6 +89,7 @@ public class Willy : MonoBehaviour {
         foreach (var option in options) {
             option.gameObject.SetActive(false);
         }
+
         Transform randomOption = options[Random.Range(0, options.Count)];
         randomOption.gameObject.SetActive(true);
     }
@@ -106,16 +116,15 @@ public class Willy : MonoBehaviour {
 
     [ContextMenu("Setup Waldo")]
     public void SetupWaldo() {
-        
         Debug.Log($"Setup Waldo: {this.name}");
-        
-        isWaldo = true;
+
+        isWaldo        = true;
         gameObject.tag = "Waldo";
-        
+
         foreach (var hat in Hats) {
             hat.gameObject.SetActive(false);
         }
-        
+
         foreach (var go in Hairstyles) {
             go.gameObject.SetActive(false);
         }
@@ -125,27 +134,41 @@ public class Willy : MonoBehaviour {
         }
 
         WaldoHair.SetActive(true);
-        ApplyMaterialToMeshes(WaldoHair.GetComponentsInChildren<MeshRenderer>().ToList(), WaldoHairMaterial);        
-        
+        ApplyMaterialToMeshes(WaldoHair.GetComponentsInChildren<MeshRenderer>().ToList(), WaldoHairMaterial);
+
         WaldoHat.SetActive(true);
         ApplyMaterialToMeshes(WaldoHat.GetComponentsInChildren<MeshRenderer>().ToList(), WaldoHatMaterial);
 
         ApplyMaterialToMeshes(shirt, WaldoShirtMaterial);
         ApplyMaterialToMeshes(pants, WaldoPantsMaterial);
         ApplyMaterialToMeshes(shoes, WaldoShoesMaterial);
-        
+
         WaldoGlasses.SetActive(true);
         ApplyMaterialToMeshes(glasses, WaldoGlassesMaterial);
     }
 
 #endregion
-    
-#region ----------------------------------------- Found Waldo
 
-    public void ShowYourself() {
-        Debug.Log("Waldo is found");
+#region ----------------------------------------- XR Interaction
+
+    public void OnHoverEnter() {
         Indicator.SetActive(true);
     }
-    
+
+    public void OnHoverExit() {
+        Indicator.SetActive(false);
+    }
+
+    public void OnSelected() {
+        Indicator.SetActive(false);
+
+        if (isWaldo) {
+            OnWaldoFound?.Invoke();
+            Good.SetActive(true);
+        }
+        else
+            Falsch.SetActive(true);
+    }
+
 #endregion
 }
