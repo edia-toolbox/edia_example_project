@@ -3,7 +3,7 @@
   "subType": "waldo",
   "blockId": "task-waldo_experiment",
   "settings": [
-    { "key": "time_limit", "value": "10" }
+    { "key": "time_limit", "value": "120" }
   ],
   "instructions": [
     { "key": "_start", "value": "This is the experiment block" }

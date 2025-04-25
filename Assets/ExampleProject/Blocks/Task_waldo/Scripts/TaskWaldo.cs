@@ -17,10 +17,10 @@ public class TaskWaldo : XBlock {
     // Privates
     private List<GameObject> Stimuli = new();
     private Willy            _waldoObject;
-    private double           _timeStarted;
-    private Coroutine        _timerCoroutine;
     private bool             _foundWaldo = false;
-    private TimeSpan         elapsedTime;
+    private Coroutine        _timerCoroutine;
+    private double           _timeStarted;
+    private double           _elapsedTime;
 
     void Awake() {
         trialSteps.Add(SetUpScene); // STEP 1
@@ -60,6 +60,8 @@ public class TaskWaldo : XBlock {
             platformCounter++;
             platformCounter %= LevelPlatforms.Count;
 
+            newStimuli.GetComponent<Willy>().WillySelected += OnWillySelected;
+
             Stimuli.Add(newStimuli);
         }
     }
@@ -75,7 +77,6 @@ public class TaskWaldo : XBlock {
         _waldoObject                 = Stimuli[randomIdx].GetComponent<Willy>();
         _waldoObject.gameObject.name = "Waldo";
         _waldoObject.SetupWaldo();
-        _waldoObject.OnWaldoFound += WaldoFound; // listen to succesfull selected
     }
 
 #endregion
@@ -83,9 +84,20 @@ public class TaskWaldo : XBlock {
 #region ----------------------- STEP 2
 
     private void RunTask() {
+        // Activate all stimuli so they react on the XR interaction ray
+        ActivateStimuli(true);
+        // Enable XR interacrtion ray
         XRManager.Instance.EnableRayInteraction(true);
-        _timerCoroutine = StartCoroutine(TimerCoroutine()); // Start the timer Coroutine
+        // Start the timer Coroutine
+        _timerCoroutine = StartCoroutine(TimerCoroutine());
+        // Put experiment in wait on proceed call mode
         Experiment.Instance.WaitOnProceed();
+    }
+
+    private void ActivateStimuli(bool onOff) {
+        foreach (var go in Stimuli) {
+            go.GetComponent<Willy>().EnableXRInteractable(onOff);
+        }
     }
 
     private IEnumerator TimerCoroutine() {
@@ -93,45 +105,66 @@ public class TaskWaldo : XBlock {
         _timeStarted = Time.time; // Initialize the timer start time
 
         while ((Time.time - _timeStarted) < maxTime) {
-            // Debug.Log((Time.time - _timeStarted));
-            yield return new WaitForSeconds(1);
+            yield return null;
         }
 
         StopChecking();
         WaldoNotFound();
     }
 
-    private void WaldoNotFound() {
-        _foundWaldo               =  false;
-        _waldoObject.OnWaldoFound -= WaldoFound;
-        Experiment.Instance.ShowMessageToUser("Time is up!");
-        Experiment.Instance.WaitOnProceed();
+    private void OnWillySelected(bool isWaldo) {
+        if (_timerCoroutine != null) StopCoroutine(_timerCoroutine); // Stop the timer Coroutine
+        _timerCoroutine = null;
+    
+        StopChecking();
+        UnsubscribeAllEvents();
+
+        if (isWaldo) {
+            WaldoFound();
+        } else {
+            WaldoNotFound();
+        }
     }
 
     private void StopChecking() {
-        elapsedTime = TimeSpan.FromSeconds(Time.time - _timeStarted);
+        ActivateStimuli(false);
+        _elapsedTime = Time.time - _timeStarted;
         XRManager.Instance.EnableRayInteraction(false);
+    }
+
+    private void WaldoNotFound() {
+        _foundWaldo               =  false;
+        Experiment.Instance.ShowMessageToUser("Waldo not found!");
+        Experiment.Instance.WaitOnProceed();
     }
 
     public void WaldoFound() {
         if (_timerCoroutine != null) StopCoroutine(_timerCoroutine); // Stop the timer Coroutine
         _timerCoroutine           =  null;
-        _waldoObject.OnWaldoFound -= WaldoFound;
         _foundWaldo               =  true;
         AddToConsoleLog("Found Waldo");
 
         Experiment.Instance.ProceedWithDelay(2);
     }
 
+    private void UnsubscribeAllEvents() {
+        foreach (var go in Stimuli) {
+            Willy willy = go.GetComponent<Willy>();
+            if (willy != null) {
+                willy.WillySelected -= OnWillySelected;
+            }
+        }
+    }
+    
 #endregion
 
 #region ----------------------- STEP 3
 
     private void CheckAndLogResults() {
-        var elapsedTimeString = elapsedTime.ToString(@"mm\:ss");
-        Debug.Log($"Time:  {elapsedTimeString}");
-
-        Experiment.Instance.AddToTrialResults("duration", elapsedTime.ToString(@"mm\:ss"));
+        TimeSpan timeSpan = TimeSpan.FromSeconds(_elapsedTime);
+        var elapsedTimeString = $"{(int)timeSpan.TotalMinutes:00}:{timeSpan.Seconds:00}";
+        
+        Experiment.Instance.AddToTrialResults("duration", elapsedTimeString);
         Experiment.Instance.AddToTrialResults("found_waldo", _foundWaldo.ToString());
 
         Experiment.Instance.ShowMessageToUser($"Task completed in {elapsedTimeString}");
@@ -143,7 +176,7 @@ public class TaskWaldo : XBlock {
 #region ----------------------- STEP 4
 
     private void CleanUp() {
-        _waldoObject.OnWaldoFound -= WaldoFound;
+        UnsubscribeAllEvents();
 
         foreach (var go in Stimuli) {
             DestroyImmediate(go);
@@ -176,8 +209,6 @@ public class TaskWaldo : XBlock {
     }
 
     public override void OnBlockEnd() {
-        if (_waldoObject != null)
-            _waldoObject.OnWaldoFound -= WaldoFound;
     }
 
 #endregion

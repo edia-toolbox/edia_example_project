@@ -1,14 +1,16 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Edia;
+using Edia.XR;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
 public class Willy : MonoBehaviour {
 
-    [Header("Game")]
-    public bool isWaldo = false;
+    [HideInInspector] public bool isWaldo = false;
 
+    [Header("Indicators")]
     public GameObject Indicator;
     public GameObject Good;
     public GameObject Falsch;
@@ -58,7 +60,7 @@ public class Willy : MonoBehaviour {
     public GameObject WaldoGlasses;
     public Material   WaldoGlassesMaterial;
 
-    public Action OnWaldoFound = delegate { };
+    public Action<bool> WillySelected;
 
 #region ----------------------------------------- Set up Willy
 
@@ -116,8 +118,6 @@ public class Willy : MonoBehaviour {
 
     [ContextMenu("Setup Waldo")]
     public void SetupWaldo() {
-        Debug.Log($"Setup Waldo: {this.name}");
-
         isWaldo        = true;
         gameObject.tag = "Waldo";
 
@@ -151,6 +151,11 @@ public class Willy : MonoBehaviour {
 
 #region ----------------------------------------- XR Interaction
 
+    public void EnableXRInteractable(bool onOff) {
+        GetComponent<XRPointAndClickInteractable>().IsEnabled = onOff;
+        GetComponent<CapsuleCollider>().enabled = onOff;
+    }
+    
     public void OnHoverEnter() {
         Indicator.SetActive(true);
     }
@@ -161,12 +166,13 @@ public class Willy : MonoBehaviour {
 
     public void OnSelected() {
         Indicator.SetActive(false);
-
+        XRManager.Instance.EnableRayInteraction(false);
+        
+        WillySelected?.Invoke(isWaldo);
+        
         if (isWaldo) {
-            OnWaldoFound?.Invoke();
             Good.SetActive(true);
-        }
-        else
+        }else
             Falsch.SetActive(true);
     }
 

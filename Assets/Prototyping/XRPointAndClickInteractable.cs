@@ -14,25 +14,49 @@ namespace Edia.XR {
             "Fires 'Selected' event when the trigger is pressed while hovering over the interactable object.")]
         [Tooltip("Link up all inputactions.")]
         public List<InputActionReference> TriggerPressedInputActionReferences = new();
-        
+
         /// <summary> Method to call on selected. </summary>
-        public  UnityEvent           Selected;
+        public UnityEvent Selected;
+
         /// <summary> Method to call on hovered started. </summary>
-        public  UnityEvent           HoveredEntered;
+        public UnityEvent HoveredEntered;
+
         /// <summary> Method to call on hovred ended.</summary>
-        public  UnityEvent           HoveredExited;
-        
-        private bool                 _isHovering = false;
+        public UnityEvent HoveredExited;
+
+        private bool _isHovering = false;
+
+        /// <summary>Listening and invoking events on XR interaction. </summary>
+        private bool _isEnabled = false;
+
+        public bool IsEnabled {
+            get => _isEnabled;
+            set {
+                _isEnabled = value;
+                SetEnabled();
+            }
+        }
+
+        private void SetEnabled() {
+            switch (_isEnabled) {
+                case true:
+                    GetComponent<XRSimpleInteractable>().hoverEntered.AddListener(OnHoverEntered);
+                    GetComponent<XRSimpleInteractable>().hoverExited.AddListener(OnHoverExited);
+                    TriggerPressedInputActionReferences.ForEach(action => action.action.performed += TriggerPressedInputActionOnperformed);
+                    break;
+                case false:
+                    GetComponent<XRSimpleInteractable>().hoverEntered.RemoveAllListeners();
+                    TriggerPressedInputActionReferences.ForEach(action => action.action.performed -= TriggerPressedInputActionOnperformed);
+                    break;
+            }
+        }
 
         private void OnEnable() {
-            GetComponent<XRSimpleInteractable>().hoverEntered.AddListener(OnHoverEntered);
-            GetComponent<XRSimpleInteractable>().hoverExited.AddListener(OnHoverExited);
-            TriggerPressedInputActionReferences.ForEach(action => action.action.performed += TriggerPressedInputActionOnperformed);
+            SetEnabled();
         }
 
         private void OnDisable() {
-            GetComponent<XRSimpleInteractable>().hoverEntered.RemoveAllListeners();
-            TriggerPressedInputActionReferences.ForEach(action => action.action.performed -= TriggerPressedInputActionOnperformed);
+            SetEnabled();
         }
 
         void TriggerPressedInputActionOnperformed(InputAction.CallbackContext obj) {

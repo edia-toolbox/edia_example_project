@@ -3,7 +3,7 @@
   "subType": "waldo",
   "blockId": "task-waldo_practice",
   "settings": [
-    { "key": "time_limit", "value": "5" }
+    { "key": "time_limit", "value": "50" }
   ],
   "instructions": [
     { "key": "_start", "value": "This is the practice block" }
