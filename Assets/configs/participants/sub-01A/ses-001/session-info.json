@@ -1,8 +1,8 @@
 {
-	"experiment":"STARTER",
+	"experiment":"ExampleProject",
 	"experimenter":"Edia",
 	"participant_details":[
-		{"key":"Age","value":" "},
-		{"key":"Name","value":"Hildegard"}
+		{"key":"Age","value":"18"},
+		{"key":"Name","value":"Waldo"}
 	]
 }

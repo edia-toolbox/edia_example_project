@@ -1,7 +1,7 @@
 {
   "dependencies": {
     "com.edia.core": {
-      "version": "git@github.com:edia-toolbox/edia_core.git?path=Assets/com.edia.core#dev",
+      "version": "git@github.com:edia-toolbox/edia_core.git?path=Assets/com.edia.core#fix/msgpanel",
       "depth": 0,
       "source": "git",
       "dependencies": {
@@ -12,7 +12,7 @@
         "com.unity.nuget.newtonsoft-json": "3.2.1",
         "com.unity.textmeshpro": "3.0.8"
       },
-      "hash": "7d68aa515204af48d1edab2600026d18dc89570f"
+      "hash": "34f9d849ac23eddfa3fb4a56df43f9e6184b6ae7"
     },
     "com.edia.uxf": {
       "version": "https://github.com/edia-org/unity-experiment-framework.git?path=Assets/com.edia.uxf#dev",

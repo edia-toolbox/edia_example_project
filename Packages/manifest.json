@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "com.edia.core": "git@github.com:edia-toolbox/edia_core.git?path=Assets/com.edia.core#dev",
+    "com.edia.core": "git@github.com:edia-toolbox/edia_core.git?path=Assets/com.edia.core#fix/msgpanel",
     "com.edia.uxf": "https://github.com/edia-org/unity-experiment-framework.git?path=Assets/com.edia.uxf#dev",
     "com.unity.ai.navigation": "2.0.6",
     "com.unity.collab-proxy": "2.7.1",

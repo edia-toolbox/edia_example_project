@@ -14,7 +14,7 @@ public class TaskWaldo : XBlock {
     [Space(10)]
     public List<GameObject> LevelPlatforms = new();
 
-    // Privates
+    // Locals
     private List<GameObject> Stimuli = new();
     private Willy            _waldoObject;
     private bool             _foundWaldo = false;
@@ -103,6 +103,7 @@ public class TaskWaldo : XBlock {
     private IEnumerator TimerCoroutine() {
         int maxTime = Session.instance.CurrentBlock.settings.GetInt("time_limit");
         _timeStarted = Time.time; // Initialize the timer start time
+        Experiment.Instance.ShowTimerInController(maxTime); // show timer on controller
 
         while ((Time.time - _timeStarted) < maxTime) {
             yield return null;
@@ -134,7 +135,7 @@ public class TaskWaldo : XBlock {
 
     private void WaldoNotFound() {
         _foundWaldo               =  false;
-        Experiment.Instance.ShowMessageToUser("Waldo not found!");
+        Experiment.Instance.ShowMessageToUser("Bummer, Waldo was not found!");
         Experiment.Instance.WaitOnProceed();
     }
 
