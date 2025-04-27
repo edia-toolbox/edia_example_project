@@ -6,7 +6,8 @@
     { "key": "time_limit", "value": "15" }
   ],
   "instructions": [
-    { "key": "_start", "value": "This is the practice block" }
+    { "key": "_start", "value": "This is the practice block." },
+    { "key": "_start", "value": "You will have plenty of time to find Waldo." }
   ],
   "trialSettings": {
     "keys": ["amount_of_distractors"],
