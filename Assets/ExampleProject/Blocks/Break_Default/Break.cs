@@ -1,4 +1,3 @@
-using System.Collections;
 using UnityEngine;
 using UXF;
 
@@ -8,7 +7,6 @@ namespace Edia {
 
         [Header("Refs")]
         public GameObject ContentHolder;
-        public MeshRenderer MatteSphereRenderer;
         private Coroutine _fadeCoroutine;
 
         void Awake() {
@@ -21,33 +19,17 @@ namespace Edia {
 
             if (Session.instance.CurrentBlock.settings.GetBool("_fadetoblack")) {
                 this.AddToConsoleLog("fading to black");
-                _fadeCoroutine = StartCoroutine(FadeToAlpha(1f));
+                XRManager.Instance.HideVR();
             }
 
             Experiment.Instance.WaitOnProceed();
         }
 
         private void BreakStep2() {
-            _fadeCoroutine = StartCoroutine(FadeToAlpha(0f));
+            XRManager.Instance.ShowVR();
+            
             Experiment.Instance.WaitOnProceed();
             Experiment.Instance.ProceedWithDelay(2);
-        }
-
-        private IEnumerator FadeToAlpha(float endValue)
-        {
-            float elapsedTime = 0;
-            Color startColor  = MatteSphereRenderer.material.color;
-            Color targetColor = new Color(startColor.r, startColor.g, startColor.b,  endValue);
-        
-            while (elapsedTime < 2f)
-            {
-                elapsedTime += Time.deltaTime;
-                float normalizedTime = elapsedTime / 2f;
-                MatteSphereRenderer.material.color = Color.Lerp(startColor, targetColor, normalizedTime);
-                yield return null;
-            }
-        
-            MatteSphereRenderer.material.color = targetColor;
         }
 
 #region ----------------------- STATEMACHINE OVERRIDES

@@ -1,25 +1,26 @@
 {
   "dependencies": {
     "com.edia.core": {
-      "version": "git@github.com:edia-toolbox/edia_core.git?path=Assets/com.edia.core#fix/msgpanel",
+      "version": "git@github.com:edia-toolbox/edia_core.git?path=Assets/com.edia.core#dev",
       "depth": 0,
       "source": "git",
       "dependencies": {
         "com.unity.inputsystem": "1.13.1",
         "com.unity.xr.interaction.toolkit": "3.0.8",
         "com.unity.xr.management": "4.5.1",
+        "com.unity.xr.hands": "1.5.1",
         "com.unity.render-pipelines.universal": "17.0.4",
         "com.unity.nuget.newtonsoft-json": "3.2.1",
         "com.unity.textmeshpro": "3.0.8"
       },
-      "hash": "34f9d849ac23eddfa3fb4a56df43f9e6184b6ae7"
+      "hash": "1c18c0bb4d389607e5300e40c500ea19b21d9bf5"
     },
     "com.edia.uxf": {
       "version": "https://github.com/edia-org/unity-experiment-framework.git?path=Assets/com.edia.uxf#dev",
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "4e4e58bb0ee44e63c87aa32d815dd93e57e66680"
+      "hash": "2c76e5e04ced1b9984e3f6c20d3a9ca897cf2e2b"
     },
     "com.unity.ai.navigation": {
       "version": "2.0.6",
@@ -279,7 +280,7 @@
     },
     "com.unity.xr.legacyinputhelpers": {
       "version": "2.1.12",
-      "depth": 2,
+      "depth": 1,
       "source": "registry",
       "dependencies": {
         "com.unity.modules.vr": "1.0.0",
@@ -297,6 +298,18 @@
         "com.unity.xr.core-utils": "2.2.1",
         "com.unity.modules.subsystems": "1.0.0",
         "com.unity.xr.legacyinputhelpers": "2.1.11"
+      },
+      "url": "https://packages.unity.com"
+    },
+    "com.unity.xr.openxr": {
+      "version": "1.14.3",
+      "depth": 0,
+      "source": "registry",
+      "dependencies": {
+        "com.unity.inputsystem": "1.6.3",
+        "com.unity.xr.core-utils": "2.3.0",
+        "com.unity.xr.management": "4.4.0",
+        "com.unity.xr.legacyinputhelpers": "2.1.2"
       },
       "url": "https://packages.unity.com"
     },

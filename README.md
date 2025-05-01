@@ -1,12 +1,15 @@
-# edia_example_project
+# EDIA Example Project
 
+<img src="./Assets/ExampleProject/Blocks/Task_waldo/Textures/WaldoFace.png" alt="Example Project Screenshot" width="300" height="300"/>
 
+## Description
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+This is an example Unity project demonstrating basic Virtual Reality interactions using the EDIA framework. The project includes a "Where's Waldo?" style game where players need to find a specific
+character among distractors in a VR environment, as well as a basic break system for between-task intervals.
 
 ## License
-For open source projects, say how it is licensed.
+< insert >
 
 ## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+
+Active development - This project is currently being maintained and updated regularly. It serves as an educational example for implementing VR interactions using the EDIA framework.
