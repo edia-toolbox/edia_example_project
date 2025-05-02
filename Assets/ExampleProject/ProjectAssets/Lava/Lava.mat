@@ -20,24 +20,19 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Water
-  m_Shader: {fileID: 4800000, guid: 933532a4fcc9baf4fa0491de14d08ed7, type: 3}
+  m_Name: Lava
+  m_Shader: {fileID: -6465566751694194690, guid: f3356c20459524c4d818a15e90e4c4ab, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords:
-  - _ALPHAPREMULTIPLY_ON
-  - _SURFACE_TYPE_TRANSPARENT
+  m_ValidKeywords: []
   m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
-  m_CustomRenderQueue: 3000
-  stringTagMap:
-    RenderType: Transparent
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
   disabledShaderPasses:
   - MOTIONVECTORS
-  - DepthOnly
-  - SHADOWCASTER
   m_LockedProperties: _BumpMap
   m_SavedProperties:
     serializedVersion: 3
@@ -82,8 +77,36 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _SampleTexture2D_24ceb2a0e3464d34a16314e03f407e5b_Texture_1_Texture2D:
+        m_Texture: {fileID: 2800000, guid: d50c8e0f8b18bda45982be9b353317c9, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SampleTexture2D_38a8cfa86b744bfe9a30134a9e880433_Texture_1_Texture2D:
+        m_Texture: {fileID: 2800000, guid: fc9ac11e894793241a24632d89e16586, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SampleTexture2D_56efd801ee7749868ce6e20f86864c72_Texture_1_Texture2D:
+        m_Texture: {fileID: 2800000, guid: fc9ac11e894793241a24632d89e16586, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _SpecGlossMap:
         m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Texture:
+        m_Texture: {fileID: 2800000, guid: d50c8e0f8b18bda45982be9b353317c9, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _TextureA:
+        m_Texture: {fileID: 2800000, guid: d50c8e0f8b18bda45982be9b353317c9, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _TextureB:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _noiseTexture:
+        m_Texture: {fileID: 2800000, guid: d50c8e0f8b18bda45982be9b353317c9, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - unity_Lightmaps:
@@ -103,11 +126,17 @@ Material:
     - _AddPrecomputedVelocity: 0
     - _AlphaClip: 0
     - _AlphaToMask: 0
-    - _Blend: 0
+    - _Blend: 6
+    - _BlendA: 0.421
+    - _BlendAB: 0.5
+    - _BlendB: 0.5
     - _BlendModePreserveSpecular: 1
+    - _BlendSpeed: 0.672
     - _BumpScale: 1
     - _ClearCoatMask: 0
     - _ClearCoatSmoothness: 0
+    - _Contrast: -8.18
+    - _ContrastA: 13
     - _Cull: 2
     - _Cutoff: 0.5
     - _DetailAlbedoMapScale: 1
@@ -119,22 +148,35 @@ Material:
     - _Glossiness: 0
     - _GlossyReflections: 0
     - _Metallic: 0
+    - _NormalStrenght: 0.51
     - _OcclusionStrength: 1
     - _Parallax: 0.005
+    - _QueueControl: 0
     - _QueueOffset: 0
     - _ReceiveShadows: 1
     - _Smoothness: 0.5
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
+    - _Speed: 0.332
+    - _SpeedA: 0.016
+    - _SpeedB: 0.136
     - _SrcBlend: 1
     - _SrcBlendAlpha: 1
+    - _StrengthA: 0.66
     - _Surface: 1
     - _WorkflowMode: 1
     - _ZWrite: 0
     m_Colors:
     - _BaseColor: {r: 0.2641509, g: 0.14384958, b: 0.026165891, a: 0.8235294}
-    - _Color: {r: 0.26415086, g: 0.14384955, b: 0.026165891, a: 0.8235294}
+    - _Color: {r: 0.938, g: 0.09906731, b: 0, a: 0.7176471}
+    - _ColorA: {r: 0.3283019, g: 0.124762006, b: 0.081146315, a: 1}
+    - _ColorB: {r: 0.78867924, g: 0.17108466, b: 0.022320976, a: 0.9019608}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
+    - _UV: {r: 1, g: 1, b: 0, a: 0}
+    - _UV1: {r: 2, g: 2, b: 0, a: 0}
+    - _UV2: {r: 1, g: 1, b: 0, a: 0}
+    - _UVA: {r: 2, g: 2, b: 0, a: 0}
+    - _UVB: {r: 2, g: 2, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

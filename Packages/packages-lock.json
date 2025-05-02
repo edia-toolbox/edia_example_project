@@ -13,7 +13,7 @@
         "com.unity.nuget.newtonsoft-json": "3.2.1",
         "com.unity.textmeshpro": "3.0.8"
       },
-      "hash": "1c18c0bb4d389607e5300e40c500ea19b21d9bf5"
+      "hash": "a7d4bff2620300a558297b041b5e6652223a5e9a"
     },
     "com.edia.uxf": {
       "version": "https://github.com/edia-org/unity-experiment-framework.git?path=Assets/com.edia.uxf#dev",

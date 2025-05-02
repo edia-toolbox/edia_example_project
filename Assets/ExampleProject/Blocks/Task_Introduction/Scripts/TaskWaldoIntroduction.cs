@@ -15,7 +15,8 @@ public class TaskWaldoIntroduction : XBlock {
     private void RunTask() {
         levelHolder.SetActive(true);
         
-        Experiment.Instance.ShowMessageToUser("Meet Waldo!", 1f);        
+        Experiment.Instance.ShowMessageToUser("Meet Waldo!", 1f);
+
         Experiment.Instance.WaitOnProceed();
         Experiment.Instance.ProceedWithDelay(8f);
     }
