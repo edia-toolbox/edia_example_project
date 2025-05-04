@@ -130,6 +130,7 @@ public class TaskWaldo : XBlock {
     private void StopChecking() {
         ActivateStimuli(false);
         _elapsedTime = Time.time - _timeStarted;
+        Experiment.Instance.StopTimerInController();
         XRManager.Instance.EnableRayInteraction(false);
     }
 
