@@ -1,6 +1,6 @@
 # EDIA Example Project
 
-<img src="./Assets/ExampleProject/Blocks/ProjectAssets/Willy/Textures/WaldoFace.png" alt="Example Project Screenshot" width="300" height="300"/>
+<img src="./Assets/ExampleProject/ProjectAssets/Willy/Textures/WaldoFace.png" alt="Example Project Screenshot" width="300" height="300"/>
 
 ## Description
 
