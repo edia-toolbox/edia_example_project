@@ -3,10 +3,10 @@
   "subType": "waldo",
   "blockId": "task-waldo_experiment",
   "settings": [
-    { "key": "time_limit", "value": "10" }
+    { "key": "time_limit", "value": "30" }
   ],
-  "instructions": [
-    { "key": "_start", "value": "This is the experiment block" }
+  "messages": [
+    { "key": "_intro", "value": "This is the experiment block" }
   ],
   "trialSettings": {
     "keys": ["amount_of_distractors"],

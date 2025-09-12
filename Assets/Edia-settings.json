@@ -1,5 +1,4 @@
 ﻿{
-    "VisibleSide": "BOTH",
-    "InteractiveSide": "RIGHT",
+    "InteractiveSide": "BOTH",
     "pathToLogfiles": "../logfiles"
 }

@@ -3,12 +3,26 @@
   "subType": "introduction",
   "blockId": "task-introduction_0",
   "settings": [],
-  "instructions": [
+  "messages": [
+    {
+      "key": "_intro",
+      "value": "This is an example project to show off some basic features."
+    },
+    {
+      "key": "_intro",
+      "value": "Your task is to find Waldo in the surroundings as quick as possible."
+    }
   ],
   "trialSettings": {
-    "keys": ["_NA"],
+    "keys": [
+      "_NA"
+    ],
     "valueList": [
-      { "values": ["_NA"] }
+      {
+        "values": [
+          "_NA"
+        ]
+      }
     ]
   }
 }

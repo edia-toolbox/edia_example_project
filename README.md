@@ -1,6 +1,6 @@
 # EDIA Example Project
 
-<img src="./Assets/ExampleProject/Blocks/Task_waldo/Textures/WaldoFace.png" alt="Example Project Screenshot" width="300" height="300"/>
+<img src="./Assets/ExampleProject/ProjectAssets/Willy/Textures/WaldoFace.png" alt="Example Project Screenshot" width="300" height="300"/>
 
 ## Description
 
@@ -15,3 +15,4 @@ Active development - This project is currently being maintained and updated regu
 We are happy to receive feedback and contributions. If you want to report a bug, please open a GitHub issue. 
 If you have questions or suggestions, please use the [GitHub Discussion board](https://github.com/edia-toolbox/edia_core/discussions). 
 If you want to [contribute to EDIA](https://github.com/edia-toolbox/edia_core/blob/dev/CONTRIBUTOR.md), ideally first reach out to us (e.g., via the [Discussion board](https://github.com/edia-toolbox/edia_core/discussions) or [email](mailto:edia.toolbox@gmail.com)), and/or post a pull request.  
+=======

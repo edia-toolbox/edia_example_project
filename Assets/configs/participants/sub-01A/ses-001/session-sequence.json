@@ -1,8 +1,8 @@
 {
-  "Sequence": [
-    "task-waldo_experiment",
-    "task-waldo_practice",
+  "sequence": [
     "task-introduction_0",
-    "break-default_0"
+    "task-waldo_practice",
+    "break-default_0",
+    "task-waldo_experiment"
   ]
 }
