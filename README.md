@@ -1,7 +1,8 @@
-# EDIA Example Project
-
+<p align="center">
 <img src="./Assets/ExampleProject/ProjectAssets/Willy/Textures/WaldoFace.png" alt="Example Project Screenshot" width="300" height="300"/>
+</p>
 
+# EDIA Example Project
 ## Description
 
 This is an example Unity project demonstrating basic Virtual Reality interactions using the EDIA framework. The project includes a "[Where's Waldo?](https://waldo.candlewick.com/)" style game where players need to find a specific
