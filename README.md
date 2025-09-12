@@ -7,6 +7,8 @@
 This is an example Unity project demonstrating basic Virtual Reality interactions using the EDIA framework. The project includes a "[Where's Waldo?](https://waldo.candlewick.com/)" style game where players need to find a specific
 character among distractors in a VR environment, as well as a basic break system for between-task intervals.
 
+<img src="./Assets/Resources/frontpage_image.png" alt="Example Project Screenshot">
+
 ## Project status
 
 Active development - This project is currently being maintained and updated regularly. It serves as an educational example for implementing VR interactions using the EDIA framework.
