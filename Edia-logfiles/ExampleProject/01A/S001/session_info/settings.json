@@ -1,0 +1,6 @@
+{
+    "skip_intro": "true",
+    "_intro": "Welcome to the experiment!",
+    "_pause": "Take a short break",
+    "_outro": "Session ended, logfiles saved"
+}
