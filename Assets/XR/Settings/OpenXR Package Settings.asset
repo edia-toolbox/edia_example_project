@@ -53,6 +53,7 @@ MonoBehaviour:
   - {fileID: 4879295516660838074}
   - {fileID: -5325786584017708125}
   m_renderMode: 1
+  m_latencyOptimization: 0
   m_autoColorSubmissionMode: 1
   m_colorSubmissionModes:
     m_List: 00000000
@@ -313,6 +314,7 @@ MonoBehaviour:
   - {fileID: 4224131192447076132}
   - {fileID: 8362388035050124125}
   m_renderMode: 1
+  m_latencyOptimization: 0
   m_autoColorSubmissionMode: 1
   m_colorSubmissionModes:
     m_List: 00000000
