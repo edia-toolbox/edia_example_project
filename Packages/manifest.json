@@ -1,6 +1,8 @@
 {
   "dependencies": {
     "com.edia.core": "git@github.com:edia-toolbox/edia_core.git?path=Assets/com.edia.core#dev",
+    "com.edia.eye": "https://github.com/edia-toolbox/edia_eye.git?path=Assets/com.edia.eye#dev",
+    "com.edia.eye.varjo": "https://github.com/edia-toolbox/edia_eye_varjo.git?path=Assets/com.edia.eye.varjo#dev",
     "com.edia.uxf": "https://github.com/edia-org/unity-experiment-framework.git?path=Assets/com.edia.uxf#dev",
     "com.unity.ai.navigation": "2.0.9",
     "com.unity.collab-proxy": "2.10.0",
@@ -15,6 +17,7 @@
     "com.unity.visualscripting": "1.9.7",
     "com.unity.xr.hands": "1.7.0",
     "com.unity.xr.openxr": "1.15.1",
+    "com.varjo.xr": "https://github.com/varjocom/VarjoUnityXRPlugin.git",
     "com.unity.modules.accessibility": "1.0.0",
     "com.unity.modules.ai": "1.0.0",
     "com.unity.modules.androidjni": "1.0.0",

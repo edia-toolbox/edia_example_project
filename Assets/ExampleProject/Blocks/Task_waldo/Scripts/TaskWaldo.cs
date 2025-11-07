@@ -21,7 +21,8 @@ public class TaskWaldo : XBlock {
     private Coroutine        _timerCoroutine;
     private double           _timeStarted;
     private double           _elapsedTime;
-
+    private int              incorrectGazeCounter = 0;
+    
     void Awake() {
         trialSteps.Add(SetUpScene); // STEP 1
         trialSteps.Add(RunTask); // STEP 2
@@ -61,8 +62,16 @@ public class TaskWaldo : XBlock {
             platformCounter %= LevelPlatforms.Count;
 
             newStimuli.GetComponent<Willy>().WillySelected += OnWillySelected;
-
+            newStimuli.GetComponent<Willy>().GazeHitCallback += OnWillyGazeHover;
+            
             Stimuli.Add(newStimuli);
+        }
+    }
+
+    private void OnWillyGazeHover(GameObject obj) {
+        if (!obj.GetComponent<Willy>().isWaldo) {
+            Debug.Log($"{obj.name} Not waldo. Count: {incorrectGazeCounter}");
+            incorrectGazeCounter++;
         }
     }
 
@@ -154,6 +163,7 @@ public class TaskWaldo : XBlock {
             Willy willy = go.GetComponent<Willy>();
             if (willy != null) {
                 willy.WillySelected -= OnWillySelected;
+                willy.GazeHitCallback -= OnWillyGazeHover;
             }
         }
     }
@@ -168,7 +178,8 @@ public class TaskWaldo : XBlock {
         
         Experiment.Instance.AddToTrialResults("duration", elapsedTimeString);
         Experiment.Instance.AddToTrialResults("found_waldo", _foundWaldo.ToString());
-
+        Experiment.Instance.AddToTrialResults("incorrect_gaze", incorrectGazeCounter.ToString());
+        
         Experiment.Instance.ShowMessageToUser($"Task completed in {elapsedTimeString}");
         Experiment.Instance.WaitOnProceed();
     }
@@ -199,6 +210,7 @@ public class TaskWaldo : XBlock {
 
     public override void OnStartTrial() {
         _timerCoroutine = null;
+        incorrectGazeCounter = 0;
     }
 
     public override void OnEndTrial() {

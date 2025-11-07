@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Edia;
+using Edia.Eye;
 using Edia.XR;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -61,6 +62,10 @@ public class Willy : MonoBehaviour {
     public Material   WaldoGlassesMaterial;
 
     public Action<bool> WillySelected;
+    
+    // --
+    public EyeGazeHitRegistration GazeHitRegistration;
+    public Action<GameObject> GazeHitCallback;
 
 #region ----------------------------------------- Set up Willy
 
@@ -154,6 +159,10 @@ public class Willy : MonoBehaviour {
     public void EnableXRInteractable(bool onOff) {
         GetComponent<XRPointAndClickInteractable>().IsEnabled = onOff;
         GetComponent<CapsuleCollider>().enabled = onOff;
+    }
+
+    public void OnGazeHoverEnter() {
+        GazeHitCallback?.Invoke(this.gameObject);
     }
     
     public void OnHoverEnter() {
